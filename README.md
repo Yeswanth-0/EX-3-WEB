@@ -1,3 +1,4 @@
+## base.html
 ```
 <!DOCTYPE html>
 <html lang="en">
@@ -35,6 +36,7 @@
         {% endif %}
         {% block content %}{% endblock %}
 ```
+## student_confirm_delete.html
 ```
 {% extends "app/base.html" %}
 {% block content %}
