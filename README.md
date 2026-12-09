@@ -65,3 +65,36 @@
 ```
 ## student_list.html
 '''
+{% extends "app/base.html" %}
+{% block content %}
+<div class="top">
+    <h1>Student Records</h1>
+    <a class="primary" href="{% url 'student_create' %}">+ Add Student</a>
+</div>
+{% if students %}
+<table>
+    <thead>
+        <tr><th>Roll Number</th><th>Name</th><th>Email</th><th>Department</th><th>Actions</th></tr>
+    </thead>
+    <tbody>
+        {% for student in students %}
+        <tr>
+            <td>{{ student.roll_number }}</td>
+            <td>{{ student.name }}</td>
+            <td>{{ student.email }}</td>
+            <td>{{ student.department }}</td>
+            <td>
+                <div class="actions">
+                    <a class="edit" href="{% url 'student_update' student.pk %}">Edit</a>
+                    <a class="delete" href="{% url 'student_delete' student.pk %}">Delete</a>
+                </div>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<p>No student records found. Click <strong>Add Student</strong> to create the first record.</p>
+{% endif %}
+{% endblock %}
+'''
