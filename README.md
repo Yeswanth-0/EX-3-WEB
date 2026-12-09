@@ -35,7 +35,18 @@
         {% endif %}
         {% block content %}{% endblock %}
 ```
-
+```
+{% extends "app/base.html" %}
+{% block content %}
+<h1>Delete Student</h1>
+<p>Are you sure you want to delete the record for <strong>{{ student.name }}</strong> ({{ student.roll_number }})?</p>
+<form method="post">
+    {% csrf_token %}
+    <button class="delete" type="submit">Yes, Delete</button>
+    <a class="cancel" href="{% url 'student_list' %}">Cancel</a>
+</form>
+{% endblock %}
+```
 
 
 
