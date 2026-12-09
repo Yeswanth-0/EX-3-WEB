@@ -64,7 +64,7 @@
 {% endblock %}
 ```
 ## student_list.html
-'''
+```
 {% extends "app/base.html" %}
 {% block content %}
 <div class="top">
@@ -97,4 +97,4 @@
 <p>No student records found. Click <strong>Add Student</strong> to create the first record.</p>
 {% endif %}
 {% endblock %}
-'''
+```
